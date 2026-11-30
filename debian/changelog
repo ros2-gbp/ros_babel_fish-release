@@ -1,0 +1,24 @@
+ros-jazzy-ros-babel-fish-tools (2.26.110-1noble) noble; urgency=high
+
+  * [Backport jazzy] Added service stats tool. (#35 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/35>)
+    * Added service stats tool.
+    * Tool refactoring and consistency renaming.
+    * Added tests for tools.
+    * Jazzy fixes.
+  * [Backport jazzy] Added stats tool to measure message frequency, bandwidth, deserialization time and compression gains (#27 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/27>)
+    * Added stats tool.
+    * Add compression support.
+  * Contributors: Stefan Fabian
+
+ -- "Stefan Fabian" <ros_babel_fish@stefanfabian.me>  Mon, 30 Nov 2026 00:00:00 -0000
+
+ros-jazzy-ros-babel-fish-tools (2.26.40-1noble) noble; urgency=high
+
+  * [Backport jazzy] Added conversion to YAML, JSON and an echo node as example. (#17 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/17>)
+    * Changes from #16 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/16>.
+    * Changes for jazzy compatibility.
+  * Contributors: Stefan Fabian
+
+ -- "Stefan Fabian" <ros_babel_fish@stefanfabian.me>  Fri, 17 Apr 2026 00:00:00 -0000
+
+
