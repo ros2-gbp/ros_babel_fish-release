@@ -1,0 +1,22 @@
+ros-kilted-ros-babel-fish-tools (3.26.110-1noble) noble; urgency=high
+
+  * [Backport kilted] Added service stats tool. (#37 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/37>)
+    * Added service stats tool.
+    * Tool refactoring and consistency renaming.
+    * Added tests for tools.
+  * [Backport kilted] Added stats tool to measure message frequency, bandwidth, deserialization time and compression gains (#26 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/26>)
+    * Added stats tool.
+    * Add compression support.
+  * Contributors: Stefan Fabian
+
+ -- "Stefan Fabian" <ros_babel_fish@stefanfabian.me>  Mon, 30 Nov 2026 00:00:00 -0000
+
+ros-kilted-ros-babel-fish-tools (3.26.40-1noble) noble; urgency=high
+
+  * Added conversion to YAML, JSON and an echo node as example. (#22 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/22>)
+    * Added conversion to YAML, JSON and an echo node as example.
+  * Contributors: Stefan Fabian
+
+ -- "Stefan Fabian" <ros_babel_fish@stefanfabian.me>  Fri, 17 Apr 2026 00:00:00 -0000
+
+
