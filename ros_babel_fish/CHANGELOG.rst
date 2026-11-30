@@ -2,15 +2,20 @@
 Changelog for package ros_babel_fish
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-4.26.110 (2026-11-30)
+5.26.110 (2026-11-30)
 ---------------------
-* Fixed invalid status messages dropping handling of correct status messages. (`#38 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/38>`_) (`#42 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/42>`_)
+* Synced AnyServiceCallback with rclcpp.
+  - Added const reference service callback signatures (`ros2/rclcpp#3269 <https://github.com/ros2/rclcpp/issues/3269>`_).
+  - Fixed leak of the tracing symbol string.
+  - Fixed static_assert for invalid callback types that never triggered.
+* Removed topic statistics support, rclcpp removed the API (`ros2/rclcpp#3203 <https://github.com/ros2/rclcpp/issues/3203>`_).
+* Fixed invalid status messages dropping handling of correct status messages. (`#38 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/38>`_)
 * Contributors: Stefan Fabian
 
-4.26.90 (2026-09-18)
+5.26.90 (2026-09-18)
 --------------------
 * Decouple from Node using NodeInterfaces. Aligned APIs with rclcpp changes.
-* Fixed deferred service callbacks.
+* Allow deferred service replies. (`#29 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/29>`_)
 * Improve test flakiness with fast dds.
 * Keep message libraries loaded in process so zenoh doesn't crash on process exit as it keeps dangling references to the type support.
 * Added stats tool to measure message frequency, bandwidth, deserialization time and compression gains  (`#25 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/25>`_)
