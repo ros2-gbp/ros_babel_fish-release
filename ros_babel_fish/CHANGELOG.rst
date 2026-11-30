@@ -2,28 +2,57 @@
 Changelog for package ros_babel_fish
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-3.26.110 (2026-11-30)
+4.26.110 (2026-11-30)
 ---------------------
-* Fixed invalid status messages dropping handling of correct status messages. (`#38 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/38>`_) (`#41 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/41>`_)
-* [Backport kilted] Added stats tool to measure message frequency, bandwidth, deserialization time and compression gains (`#26 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/26>`_)
-  * Added stats tool.
-  * Add compression support.
-* [Backport kilted] Allow deferred service replies. (`#30 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/30>`_)
-  * Allow deferred service replies. (`#29 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/29>`_)
+* Fixed invalid status messages dropping handling of correct status messages. (`#38 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/38>`_) (`#42 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/42>`_)
 * Contributors: Stefan Fabian
 
-3.26.40 (2026-04-17)
+4.26.90 (2026-09-18)
+--------------------
+* Decouple from Node using NodeInterfaces. Aligned APIs with rclcpp changes.
+* Fixed deferred service callbacks.
+* Improve test flakiness with fast dds.
+* Keep message libraries loaded in process so zenoh doesn't crash on process exit as it keeps dangling references to the type support.
+* Added stats tool to measure message frequency, bandwidth, deserialization time and compression gains  (`#25 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/25>`_)
+  * Added stats tool.
+  * Ask overwrite if out file already exists.
+  * Fixed bandwidth units.
+  * Add compression support.
+* Added rosidl::Buffer support.
+* Contributors: Stefan Fabian
+
+4.26.43 (2026-04-23)
+--------------------
+* C++20 compatibility.
+* Contributors: Stefan Fabian
+
+4.26.42 (2026-04-22)
+--------------------
+* ActionClient: Added enable_feedback_msg_optimization option to conform to new rolling interface.
+* Contributors: Stefan Fabian
+
+4.26.41 (2026-04-17)
 --------------------
 * Reduce array size to prevent compile errors on MSVC.
-* Added conversion to YAML, JSON and an echo node as example. (`#22 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/22>`_)
+* Added conversion to YAML, JSON and an echo node as example. (`#16 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/16>`_)
   * Added conversion to YAML, JSON and an echo node as example.
 * Add a deserialize method to Subscription (`#19 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/19>`_)
   * Add a deserialize method to Subscription to enable users to use a SerializedMessage and deserialize later.
   * Catch exceptions when deserializing.
 * Contributors: Stefan Fabian
 
-3.26.31 (2026-03-10)
+4.26.40 (2026-04-08)
 --------------------
+* Sync with rolling before Lyrical release. (`#18 <https://github.com/LOEWE-emergenCITY/ros_babel_fish/issues/18>`_)
+  * Synced with rolling implementation of communication interfaces to preserve full compatibility and fix latest breaking change.
+  * Updated CI, added pre-commit config and formatting.
+  * Fix clang-format version used to 20.
+  * Use testing sources in CI.
+* Contributors: Stefan Fabian
+
+3.26.30 (2026-03-09)
+--------------------
+* Updated rolling deprecated get_package_prefix.
 * Fixed rolling deprecation warnings.
 * Contributors: Stefan Fabian
 

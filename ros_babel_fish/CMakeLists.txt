@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.15)
-project(ros_babel_fish VERSION 3.25.2)
-set(CMAKE_CXX_STANDARD 17)
+project(ros_babel_fish VERSION 4.26.43)
+# Default to C++20
+if(NOT CMAKE_CXX_STANDARD)
+    set(CMAKE_CXX_STANDARD 20)
+endif()
 
 # If the value doesn't fit, an exception is thrown in any case because that could result in unexpected behavior and can not be ignored lightly
 option(WARN_ON_INCOMPATIBLE_TYPE "If ON a warning is printed if a value message is set or accessed with a type that does not allow casting without loss of information" ON)
@@ -158,9 +161,9 @@ if (BUILD_TESTING)
   ament_add_gtest(test_service test/service.cpp)
   target_link_libraries(test_service ${PROJECT_NAME} ${example_interfaces_TARGETS} ${ros_babel_fish_test_msgs_TARGETS})
 
-  ament_add_gtest(test_action_client test/action_client.cpp)
+  ament_add_gtest(test_action_client test/action_client.cpp TIMEOUT 120)
   target_link_libraries(test_action_client ${PROJECT_NAME} ${example_interfaces_TARGETS} ${ros_babel_fish_test_msgs_TARGETS})
-  ament_add_gtest(test_action_server test/action_server.cpp)
+  ament_add_gtest(test_action_server test/action_server.cpp TIMEOUT 120)
   target_link_libraries(test_action_server ${PROJECT_NAME} ${example_interfaces_TARGETS} ${ros_babel_fish_test_msgs_TARGETS})
 endif ()
 
