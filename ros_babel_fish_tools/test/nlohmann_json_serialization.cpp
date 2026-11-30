@@ -399,15 +399,14 @@ TEST_F( JsonSerializationTest, supplementaryUnicode )
 {
   auto msg = fish.create_message_shared( "ros_babel_fish_test_msgs/msg/TestMessage" );
   // U+1F600 GRINNING FACE — requires 4-byte UTF-8
-  const std::string emoji_utf8 = "\xF0\x9F\x98\x80";
-  ( *msg )["str"] = emoji_utf8;
+  ( *msg )["str"] = std::string( "\U0001F600" );
 
   json j = compound_message_to_json( *msg );
-  EXPECT_EQ( j["str"].get<std::string>(), emoji_utf8 );
+  EXPECT_EQ( j["str"].get<std::string>(), "\U0001F600" );
 
   auto msg2 = fish.create_message_shared( "ros_babel_fish_test_msgs/msg/TestMessage" );
   json_to_message( j, *msg2 );
-  EXPECT_EQ( ( *msg2 )["str"].value<std::string>(), emoji_utf8 );
+  EXPECT_EQ( ( *msg2 )["str"].value<std::string>(), "\U0001F600" );
 }
 
 TEST_F( JsonSerializationTest, boundedArrayThrows )

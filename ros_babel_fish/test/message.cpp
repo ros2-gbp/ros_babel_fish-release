@@ -297,8 +297,15 @@ TEST( MessageTest, compoundMessage )
     EXPECT_EQ( pose["position"]["x"], 1 );
     EXPECT_EQ( pose["position"]["y"], 2 );
   }
-
   ASSERT_FALSE( shared_pointer_alive ) << "Data should be destructed after last reference is gone!";
+
+  // Bug report test
+  {
+    auto test_array = fish.create_message( "ros_babel_fish_test_msgs/msg/TestArray" );
+    auto subarray = fish.create_message( "ros_babel_fish_test_msgs/msg/TestSubArray" );
+    EXPECT_NO_THROW( subarray["floats"].as<FixedLengthArrayMessage<double>>()[0] = 12.3 );
+    EXPECT_NO_THROW( test_array.set<CompoundMessage>( "subarray", subarray ) );
+  }
 }
 
 TEST( MessageTest, arrayMessage )
@@ -367,10 +374,7 @@ int main( int argc, char **argv )
 {
   testing::InitGoogleTest( &argc, argv );
   rclcpp::init( argc, argv );
-  int result = RUN_ALL_TESTS();
-  // Shut down rclcpp before the process exits so the middleware (e.g. rmw_zenoh) is
-  // torn down at a controlled point instead of in a static destructor at process exit,
-  // which otherwise crashes the process and prevents the gtest result file from being verified.
+  int ret = RUN_ALL_TESTS();
   rclcpp::shutdown();
-  return result;
+  return ret;
 }

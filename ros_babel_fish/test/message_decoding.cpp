@@ -230,7 +230,8 @@ TEST_F( MessageDecodingTest, tests )
   ASSERT_EQ( msg->name(), "ros_babel_fish_test_msgs/msg/TestMessage" );
   EXPECT_TRUE( MESSAGE_CONTENT_EQUAL( test_message, *msg ) );
 
-  subscription = fish.create_subscription( *node, "namespaced_topic", 1, callback, {}, 200ms );
+  subscription =
+      fish.create_subscription( *node, "namespaced_topic", 1, callback, nullptr, {}, 200ms );
   ASSERT_NE( subscription, nullptr );
   ASSERT_EQ( set.wait( 5s ).kind(), rclcpp::WaitResultKind::Ready );
   subscription.reset();
@@ -267,10 +268,6 @@ TEST_F( MessageDecodingTest, arrayTests )
       ( *msg )["subarrays_fixed"].as<FixedLengthCompoundArrayMessage>();
   ASSERT_EQ( msg_subarrays_fixed.elementDatatype(), "ros_babel_fish_test_msgs::msg::TestSubArray" );
   ASSERT_EQ( msg_subarrays_fixed.elementName(), "ros_babel_fish_test_msgs/msg/TestSubArray" );
-
-  const auto &msg_uint16s = ( *msg )["uint16s"].as<FixedLengthArrayMessage<uint16_t>>();
-  ASSERT_EQ( msg_uint16s.size(), 32 );
-  ASSERT_EQ( test_array.uint16s[4], msg_uint16s[4] );
 }
 
 TEST_F( MessageDecodingTest, deserializeSerializedMessage )

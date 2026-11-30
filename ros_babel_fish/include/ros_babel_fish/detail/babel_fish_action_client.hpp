@@ -13,7 +13,7 @@ template<>
 class Client<ros_babel_fish::impl::BabelFishAction> : public rclcpp_action::ClientBase
 {
 public:
-  RCLCPP_SMART_PTR_DEFINITIONS_NOT_COPYABLE( Client<ros_babel_fish::impl::BabelFishAction> )
+  RCLCPP_SMART_PTR_ALIASES_ONLY( Client<ros_babel_fish::impl::BabelFishAction> )
 
   using GoalHandle = rclcpp_action::ClientGoalHandle<ros_babel_fish::impl::BabelFishAction>;
   using WrappedResult = GoalHandle::WrappedResult;
@@ -49,8 +49,7 @@ public:
           rclcpp::node_interfaces::NodeLoggingInterface::SharedPtr node_logging,
           const std::string &action_name,
           std::shared_ptr<const ros_babel_fish::ActionTypeSupport> type_support,
-          const rcl_action_client_options_t &client_options = rcl_action_client_get_default_options(),
-          bool enable_feedback_msg_optimization = false );
+          const rcl_action_client_options_t &client_options = rcl_action_client_get_default_options() );
 
   ros_babel_fish::CompoundMessage create_goal() const;
 
@@ -111,10 +110,6 @@ public:
   std::shared_future<CancelResponse>
   async_cancel_goals_before( const rclcpp::Time &stamp, CancelCallback cancel_callback = nullptr );
 
-  void stop_callbacks( typename GoalHandle::SharedPtr goal_handle );
-
-  void stop_callbacks( const GoalUUID &goal_id );
-
 protected:
   std::shared_ptr<void> create_goal_response() const override;
 
@@ -137,7 +132,7 @@ protected:
 
 private:
   std::shared_ptr<const ros_babel_fish::ActionTypeSupport> type_support_;
-  std::recursive_mutex goal_handles_mutex_;
+  std::mutex goal_handles_mutex_;
   std::map<GoalUUID, typename GoalHandle::WeakPtr> goal_handles_;
 };
 } // namespace rclcpp_action
